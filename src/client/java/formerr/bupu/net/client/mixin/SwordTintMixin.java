@@ -12,6 +12,7 @@ import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.item.ItemDisplayContext;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
+import formerr.bupu.net.client.SwordTintState;
 
 @Mixin(ItemStackRenderState.LayerRenderState.class)
 public class SwordTintMixin {
@@ -23,10 +24,15 @@ public class SwordTintMixin {
             Operation<Void> original) {
         var player = Minecraft.getInstance().player;
         if (player != null && context.firstPerson()) {
-            var mainContext = player.getMainArm() == HumanoidArm.RIGHT
-                ? ItemDisplayContext.FIRST_PERSON_RIGHT_HAND
+            boolean right = player != null && player.getMainArm() == HumanoidArm.RIGHT;
+            var firstPerson = right ? ItemDisplayContext.FIRST_PERSON_RIGHT_HAND
                 : ItemDisplayContext.FIRST_PERSON_LEFT_HAND;
-            if (context == mainContext && player.getMainHandItem().is(ItemTags.SWORDS)) {
+            var thirdPerson = right ? ItemDisplayContext.THIRD_PERSON_RIGHT_HAND
+                : ItemDisplayContext.THIRD_PERSON_LEFT_HAND;
+
+            if (player != null && player.getMainHandItem().is(ItemTags.SWORDS)
+                    && (context == firstPerson
+                        || (context == thirdPerson && SwordTintState.renderingOwnPlayer))) {
                 boolean ready = player.getAttackStrengthScale(0.5f) > 0.9f;
                 tints = new int[] { ready ? 0xFF55FF55 : 0xFFFF5555 };
             }

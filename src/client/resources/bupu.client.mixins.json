@@ -2,7 +2,7 @@
   "required": true,
   "package": "formerr.bupu.net.client.mixin",
   "compatibilityLevel": "JAVA_25",
-  "client": ["SwordTintMixin"],
+  "client": ["SwordTintMixin", "PlayerSwordMixin"],
   "injectors": {
     "defaultRequire": 1
   },
