@@ -1,4 +1,7 @@
-# Bupu
+# Sword Statuses!
+Largely inspired by Walksy's [Shield Statuses](https://modrinth.com/mod/shield-statuses), Sword Statuses renders a coloured overlay on swords based on charge time.
+
+---
 
 ## Setup
 
